@@ -67,14 +67,14 @@ const projectCard = (p) => `
 
 const projectRow = (p) => `
   <a class="project-row" href="${url(p.slug)}">
-    <div class="container row-main">
+    <div class="row-main">
       <b class="row-name">${p.name}</b>
       <span class="row-cat">${p.category}</span>
       <span class="row-year">${p.year}</span>
       <span class="row-role">${SITE.role}</span>
       <span class="row-go"><span class="row-go-text">VIEW</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
     </div>
-    <div class="row-preview"><div class="container">${cover(p, 0, "21/9", "")}</div></div>
+    <div class="row-preview"><div>${cover(p, 0, "21/9", "")}</div></div>
   </a>`;
 
 /** Work experience entry, with the company's round logo. */
@@ -139,7 +139,7 @@ const views = {
 
   projects: () => `
     <section class="page-title"><div class="container"><h1 class="display reveal-words">${words("Projects")}</h1></div></section>
-    <div class="project-list">${PROJECTS.map(projectRow).join("")}</div>`,
+    <div class="container"><div class="project-list">${PROJECTS.map(projectRow).join("")}</div></div>`,
 
   about: () => `
     <section class="container about-intro"><h1 class="display reveal-words">${words("About Me.")}</h1></section>
