@@ -214,6 +214,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 .job h2 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
 .job em { font-style: normal; font-size: 15px; color: var(--muted); }
 .job p { max-width: 60ch; margin-top: 14px; color: var(--muted); }
+.job p strong { font-weight: 600; color: var(--fg); }       /* emphasis inside the job texts */
+.job p em { font-style: italic; font-size: inherit; color: inherit; }
 .job-period { font-size: 13px; letter-spacing: .05em; white-space: nowrap; color: var(--muted); }
 
 /* 9. Contact --------------------------------------------------------------- */
