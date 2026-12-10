@@ -178,7 +178,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 .tag-circle { width: calc(74px * var(--s)); height: calc(74px * var(--s)); border-radius: 50%; background: var(--pill); color: var(--pill-text); }
 .tag-circle svg { width: 46%; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 
-/* 7. Projects list --------------------------------------------------------- */
+/* 7. Projects list ---------------------------------------------------------
+   The list sits inside .container, so the lines, the hover area and the preview
+   share the Home margins. Only the rows react: the side margins do nothing.
+   .is-open is set by main.js (initProjectList), not by :hover, to keep scrolling steady. */
 .page-title { padding: var(--page-top) 0 clamp(32px, 4vw, 56px); }
 .project-list { border-top: 1px solid var(--line); }
 .project-row { display: block; border-bottom: 1px solid var(--line); transition: opacity .4s; }
@@ -188,12 +191,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
 .row-go { display: inline-flex; align-items: center; height: 38px; padding: 0 18px; border-radius: 999px; background: var(--pill); color: var(--pill-text); font-size: 14px; transition: opacity .3s; }
 .row-go svg { display: none; }
 .project-row:hover .row-go { opacity: .85; }
-.row-preview { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .8s var(--ease); }
+.row-preview { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
 .row-preview > div { width: 100%; overflow: hidden; }
 .row-preview .cover { border-radius: 16px; margin-bottom: 26px; }
 @media (hover: hover) and (min-width: 1200px) {
-  .project-list:hover .project-row:not(:hover) { opacity: .35; }
-  .project-row:hover .row-preview, .project-row:focus-visible .row-preview { grid-template-rows: 1fr; }
+  .project-list.has-open .project-row:not(.is-open) { opacity: .35; }
+  .project-row.is-open .row-preview, .project-row:focus-visible .row-preview { grid-template-rows: 1fr; }
 }
 
 /* 8. About ----------------------------------------------------------------- */
@@ -322,7 +325,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-of
   .section-title { font-size: clamp(52px, 7.5vw, 72px); }
   .works-grid-wrap { padding-top: 48px; border-top: 1px solid var(--line); }
 
-  .row-main { grid-template-columns: 1fr 200px 90px 150px; padding-block: 44px; }
+  .project-list { margin-inline: calc(var(--pad) * -1); } /* tablet & phone: lines run edge to edge */
+  .row-main { grid-template-columns: 1fr 200px 90px 150px; padding: 44px var(--pad); }
   .row-name { font-size: 26px; }
   .row-cat, .row-role { text-align: right; }
   .row-go, .row-preview { display: none; }
