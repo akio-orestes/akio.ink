@@ -27,6 +27,54 @@ function applySeo({ title, description }) {
   set('meta[name="twitter:description"]', description);
 }
 
+/* ---------- Projects list: calm hover preview ------------------------------ */
+/* The preview opens in the page flow, which moves the rows below it. To keep the
+   page predictable:
+   - only a real mouse movement over a row opens it (after a short pause), so scrolling
+     with the wheel never opens or closes anything;
+   - only the row under the pointer reacts; the side margins are not part of the list;
+   - when the row that opens is below one that closes, the scroll position follows the
+     layout change, so the row stays under the pointer instead of sliding away. */
+
+function initProjectList(list) {
+  let open = null, timer = 0, raf = 0, lastX = -999, lastY = -999;
+
+  function holdSteady(row) {
+    cancelAnimationFrame(raf);
+    const docTop = () => row.getBoundingClientRect().top + window.scrollY;
+    const start = docTop(), until = performance.now() + 650;
+    let applied = 0;
+    const tick = () => {
+      const shift = docTop() - start;        // how far the row was pushed by layout changes (not by the user's scroll)
+      if (Math.abs(shift - applied) >= 0.5) { window.scrollBy(0, shift - applied); applied = shift; }
+      if (performance.now() < until && open === row) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  function setOpen(row) {
+    if (row === open) return;
+    if (open) open.classList.remove("is-open");
+    open = row;
+    list.classList.toggle("has-open", Boolean(row));
+    if (row) { row.classList.add("is-open"); holdSteady(row); }
+  }
+
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 3) return; // browsers re-fire the last position after a scroll: ignore it
+    lastX = e.clientX; lastY = e.clientY;
+    const row = e.target.closest(".project-row");
+    clearTimeout(timer);
+    if (row !== open) timer = setTimeout(() => setOpen(row), 110);
+  };
+  const onLeave = () => { clearTimeout(timer); timer = setTimeout(() => setOpen(null), 220); };
+
+  list.addEventListener("pointermove", onMove);
+  list.addEventListener("pointerleave", onLeave);
+  return () => { clearTimeout(timer); cancelAnimationFrame(raf); };
+}
+
 /* ---------- Router --------------------------------------------------------- */
 
 /** "home", "projects", "about", "contact" or a project slug, from the current URL. */
@@ -45,9 +93,11 @@ const observer = new IntersectionObserver((entries) => {
 
 let renders = 0;
 let stopTags = null; // cleans up the Home tags physics when leaving the page
+let stopList = null; // same for the Projects list hover
 
 function render() {
   if (stopTags) { stopTags(); stopTags = null; }
+  if (stopList) { stopList(); stopList = null; }
   const key = currentKey();
   const project = PROJECTS.find((p) => p.slug === key);
   const page = project ? "projects" : PAGES.includes(key) ? key : ROUTING === "path" ? "notfound" : "home";
@@ -71,6 +121,8 @@ function render() {
   $$(".reveal, .reveal-words", app).forEach((el) => observer.observe(el));
   const tagsBox = $(".tags", app);
   if (tagsBox) stopTags = initTags(tagsBox);
+  const projectList = $(".project-list", app);
+  if (projectList) stopList = initProjectList(projectList);
   if (++renders > 1) app.focus({ preventScroll: true }); // move focus to the new page
 }
 
