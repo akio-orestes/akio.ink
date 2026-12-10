@@ -5,6 +5,8 @@
    Each project has a cover colour (color): its images are tiles of that colour, with no text.
    SITE.url is the production domain (used by `node scripts/build.mjs` for canonical URLs and the sitemap).
    JOBS: logo = round company logo shown next to each job (assets/img).
+   Job text is a list of paragraphs. HTML emphasis is allowed: <strong><em>bold italic</em></strong> and <em>italic</em>
+   (write a literal & as &amp;).
    SITE.seo holds the title/description of each page (tab title, search results, social cards).
    Contact form: SITE.formEndpoint is a FormSubmit.co endpoint that forwards the
    message to SITE.email (the first submission needs a one-time e-mail activation).
@@ -304,8 +306,8 @@ const JOBS = [
     "role": "Sr. Product Designer",
     "period": "MAR 2023 - PRESENT",
     "text": [
-      "Leads the evolution of SENAC São Paulo’s institutional design system, shaping digital experiences across e-commerce, SaaS, learning platforms and internal tools used by over 50 schools, two university campuses and a four-star hotel.",
-      "Works closely with engineering teams to bring design patterns into practice, while exploring ways to improve usability, accessibility and consistency through research and product insights. Also contributes to the institution’s “Digital Innovation & Emerging Technologies Committee”, exploring AI tools and new approaches to product development."
+      "<strong><em>Leads the evolution of SENAC São Paulo’s institutional design system,</em></strong> shaping digital experiences across e-commerce, SaaS, learning platforms and internal tools used by over 50 schools, two university campuses and a four-star hotel.",
+      "<strong><em>Works closely with engineering teams</em></strong> to bring design patterns into practice, while <strong><em>exploring ways to improve usability, accessibility and consistency through research and product insights.</em></strong> Also contributes to the institution’s <strong><em>“Digital Innovation &amp; Emerging Technologies Committee”, exploring AI tools and new approaches to product development.</em></strong>"
     ],
     "logo": "assets/img/company-senac.svg"
   },
@@ -314,7 +316,7 @@ const JOBS = [
     "role": "Product Designer",
     "period": "JAN 2022 - FEB 2023",
     "text": [
-      "Conducted user research and designed interactive experiences for SaaS platforms, mobile apps and digital services across 20+ national and international projects. Collaborated with product and development teams throughout research, prototyping and implementation."
+      "<strong><em>Conducted user research and designed interactive experiences</em></strong> for SaaS platforms, mobile apps and digital services across <em>20+ national and international projects.</em> Collaborated with product and development teams throughout <strong><em>research, prototyping and implementation.</em></strong>"
     ],
     "logo": "assets/img/company-foco.webp"
   },
@@ -323,7 +325,7 @@ const JOBS = [
     "role": "Jr. Product Designer",
     "period": "JAN 2019 - DEC 2021",
     "text": [
-      "Worked across interaction design, visual design and front-end development for 30+ digital projects. Designed, prototyped and implemented responsive interfaces, gaining hands-on experience in the relationship between interaction, technology and user experience."
+      "<strong><em>Worked across interaction design, visual design and front-end development for 30+ digital projects.</em></strong> Designed, prototyped and implemented responsive interfaces, gaining hands-on experience in the relationship between interaction, technology and user experience."
     ],
     "logo": "assets/img/company-cybermoon.webp"
   }
